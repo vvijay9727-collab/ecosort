@@ -355,12 +355,14 @@ ALLOWED_ORIGINS = {
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 }
+LOCALHOST_ORIGIN_RE = re.compile(r"https?://(?:localhost|127\.0\.0\.1)(?::\d+)?$")
 if render_external_url := os.getenv("RENDER_EXTERNAL_URL"):
     ALLOWED_ORIGINS.add(render_external_url.rstrip("/"))
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(ALLOWED_ORIGINS),
+    allow_origin_regex=r"https?://(?:localhost|127\.0\.0\.1)(?::\d+)?$",
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "OPTIONS"],
     allow_headers=["*"],
@@ -371,7 +373,7 @@ app.add_middleware(
 async def enforce_same_origin_mutations(request: Request, call_next):
     origin = request.headers.get("origin")
     if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
-        if origin and origin not in ALLOWED_ORIGINS:
+        if origin and origin not in ALLOWED_ORIGINS and not LOCALHOST_ORIGIN_RE.fullmatch(origin):
             return JSONResponse(
                 status_code=status.HTTP_403_FORBIDDEN,
                 content={"detail": "Requests from this origin are not allowed."},
