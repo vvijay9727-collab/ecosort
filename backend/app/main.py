@@ -284,6 +284,29 @@ async def lifespan(application: FastAPI):
                         description=description,
                     )
                 )
+
+        municipality_email = os.getenv(
+            "ECOSORT_MUNICIPALITY_EMAIL",
+            "municipality@ecosort.local",
+        ).strip().casefold()
+        municipality_password = os.getenv(
+            "ECOSORT_MUNICIPALITY_PASSWORD",
+            "Municipality@123",
+        )
+        municipality = db.scalar(select(User).where(User.email == municipality_email))
+        if municipality is None:
+            db.add(
+                User(
+                    email=municipality_email,
+                    full_name="Municipal Authority",
+                    role="authority",
+                    password_hash=hash_password(municipality_password),
+                )
+            )
+        else:
+            municipality.full_name = "Municipal Authority"
+            municipality.role = "authority"
+            municipality.password_hash = hash_password(municipality_password)
     application.state.complaint_routing = load_complaint_routing()
     with SessionLocal.begin() as db:
         legacy_reports = db.scalars(

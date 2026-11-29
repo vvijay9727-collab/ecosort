@@ -966,6 +966,54 @@ h3 {
   margin: 18px 0 0;
 }
 
+.authority-demo-credentials {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid #dbe8d7;
+  border-radius: 10px;
+  background: #f5f8f2;
+}
+
+.authority-demo-credentials strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #315943;
+  font-size: 12px;
+}
+
+.authority-demo-credentials p {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 6px;
+  margin: 4px 0;
+  color: #728078;
+  font-size: 11px;
+}
+
+.authority-demo-credentials code {
+  color: #193d2d;
+  font-family: monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.authority-fill-button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid #6d9d74;
+  border-radius: 8px;
+  background: white;
+  color: #3d8055;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+}
+
 .dashboard-welcome {
   padding-top: 48px;
   padding-bottom: 10px;

@@ -226,6 +226,10 @@ function ActionCard({ icon, label, title, description, button, href, variant }) 
 
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+const MUNICIPALITY_CREDENTIALS = {
+  email: 'municipality@ecosort.local',
+  password: 'Municipality@123',
+}
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL
   || (import.meta.env.PROD ? window.location.origin : 'http://127.0.0.1:8000')
@@ -1459,7 +1463,28 @@ function AuthPage({ role, registration = false, initialError = '' }) {
               {isAuthority ? 'Go to User Login' : 'Municipal Authority Login'}
             </a>
           </div>
-          {isAuthority && <p className="authority-provision-note">Municipal accounts are not created through public registration.</p>}
+          {isAuthority && (
+            <>
+              <div className="authority-demo-credentials" aria-label="Fixed municipality login credentials">
+                <div>
+                  <strong>Municipality login credentials</strong>
+                  <p><span>Email</span> <code>{MUNICIPALITY_CREDENTIALS.email}</code></p>
+                  <p><span>Password</span> <code>{MUNICIPALITY_CREDENTIALS.password}</code></p>
+                </div>
+                <button
+                  type="button"
+                  className="authority-fill-button"
+                  onClick={() => {
+                    setEmail(MUNICIPALITY_CREDENTIALS.email)
+                    setPassword(MUNICIPALITY_CREDENTIALS.password)
+                  }}
+                >
+                  Use credentials
+                </button>
+              </div>
+              <p className="authority-provision-note">Municipal accounts are not created through public registration.</p>
+            </>
+          )}
         </div>
       </main>
       <Footer />
